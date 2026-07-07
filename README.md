@@ -76,3 +76,4 @@ Open the URL Vite prints (usually `http://localhost:5173`).
 - **Uploaded images**: stored on local disk under `backend/app/uploads` — fine for a demo, but swap for S3/cloud storage before any real production deployment.
 - **Admin signup code**: rotate this periodically and don't commit it to a public repo — anyone with it can self-register as an admin.
 - **Production**: put both behind a reverse proxy (nginx/Caddy), serve the frontend build (`npm run build` → `dist/`) as static files, and run the backend with `uvicorn`/`gunicorn` workers.
+**Admin signup code (Hackathon)**: CrisisIQ_Admin_Response_Team_2026!
