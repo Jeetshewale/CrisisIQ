@@ -58,7 +58,7 @@ class MapPin(BaseModel):
 
 class UserRegister(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
-    password: str = Field(..., min_length=6)
+    password: str = Field(..., min_length=8, max_length=72)  # bcrypt only uses the first 72 bytes
     admin_code: Optional[str] = None  # matches ADMIN_SIGNUP_CODE to register as admin
 
 
