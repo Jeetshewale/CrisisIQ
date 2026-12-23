@@ -1,3 +1,5 @@
+import hmac
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -17,7 +19,12 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Username already taken")
 
     role = "public"
-    if payload.admin_code and settings.ADMIN_SIGNUP_CODE and payload.admin_code == settings.ADMIN_SIGNUP_CODE:
+    # compare_digest takes the same time whether the guess is close or not (no timing leak)
+    if (
+        payload.admin_code
+        and settings.ADMIN_SIGNUP_CODE
+        and hmac.compare_digest(payload.admin_code.encode(), settings.ADMIN_SIGNUP_CODE.encode())
+    ):
         role = "admin"
 
     user = User(

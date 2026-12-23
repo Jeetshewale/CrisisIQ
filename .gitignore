@@ -1,3 +1,18 @@
+# Secrets: never commit these
 .env
+*.env
+!.env.example
+
+# Python
 venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local data
+*.db
+backend/app/uploads/
+
+# Frontend
 node_modules/
+dist/

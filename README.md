@@ -18,6 +18,10 @@ crisisiq-fullstack/
 - **RAG Policy Agent surfaced**: the action plan modal now has a dedicated "Protocol steps (RAG Policy Agent)" and "Policy sources cited" section, pulled straight from your crew's `protocol_steps` / `source_citations` output.
 - **Ownership isolation**: public users only ever see their own submitted reports (`/api/reports/mine`); only admins can list everyone's reports (`/api/reports`).
 
+## Where the agents live
+
+The multi-agent crew (incident analysis, prioritization and the RAG Policy Agent) is built and deployed on **CrewAI AMP**. This repository contains the platform around it: the FastAPI backend that starts the crew and tracks its progress, and the React dashboard. The backend talks to the crew through its `/kickoff` and `/status` endpoints.
+
 ## How it fits together
 
 1. A user registers/logs in (public by default; use the admin signup code to become an admin).
@@ -76,5 +80,19 @@ Open the URL Vite prints (usually `http://localhost:5173`).
 - **Uploaded images**: stored on local disk under `backend/app/uploads` — fine for a demo, but swap for S3/cloud storage before any real production deployment.
 - **Admin signup code**: rotate this periodically and don't commit it to a public repo — anyone with it can self-register as an admin.
 - **Production**: put both behind a reverse proxy (nginx/Caddy), serve the frontend build (`npm run build` → `dist/`) as static files, and run the backend with `uvicorn`/`gunicorn` workers.
-  
-**Admin signup code (Hackathon)**: CrisisIQ_Admin_Response_Team_2026!
+
+## Security notes
+
+- Secrets live only in `.env` files, which are git-ignored. Copy `.env.example` and fill in your own values.
+- The backend refuses to start without a `JWT_SECRET_KEY` of at least 32 characters.
+- The admin sign-up code is compared in constant time, and admin sign-up is off when `ADMIN_SIGNUP_CODE` is empty.
+- Uploads are checked by extension **and** by their first bytes (magic bytes), with a 10 MB limit, and saved under random names.
+- Passwords are hashed with bcrypt (8 to 72 characters).
+
+## Running the tests
+
+```bash
+cd backend
+pip install -r requirements.txt -r requirements-dev.txt
+pytest -q
+```
